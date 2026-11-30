@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f15">
+  <meta name="description" content="Пульс — адаптивный мессенджер с приглашением по ссылке.">
+  <title>Пульс — мессенджер</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app" data-view="list">
+    <aside class="sidebar">
+      <header class="sidebar-head">
+        <div class="brand"><span class="logo">◉</span><span>Пульс</span></div>
+        <button class="invite-btn" id="invite" title="Пригласить по ссылке">🔗 Пригласить</button>
+      </header>
+
+      <button class="me-bar" id="me-btn" title="Сменить имя">
+        <span class="avatar me-avatar" id="me-avatar">Я</span>
+        <span class="me-text">
+          <strong id="me-name">Вы</strong>
+          <small>нажмите, чтобы сменить имя</small>
+        </span>
+        <span class="chevron">›</span>
+      </button>
+
+      <label class="search">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Поиск по контактам" autocomplete="off">
+      </label>
+
+      <div class="contact-list" id="contact-list"></div>
+
+      <footer class="sidebar-hint">
+        Контактов пока нет? Нажмите «Пригласить» и отправьте ссылку — у второго человека появится контакт с вами.
+      </footer>
+    </aside>
+
+    <main class="chat-panel" id="chat-panel">
+      <section class="empty" id="empty">
+        <div class="empty-logo">◉</div>
+        <h2 id="empty-title">Выберите контакт</h2>
+        <p id="empty-text">Или пригласите человека по ссылке.</p>
+        <button class="primary-btn" id="empty-invite">🔗 Пригласить по ссылке</button>
+      </section>
+
+      <section class="chat" id="chat" hidden>
+        <header class="chat-head">
+          <button class="icon-btn back-btn" id="back" aria-label="Назад к контактам">‹</button>
+          <span class="avatar" id="chat-avatar"></span>
+          <div class="chat-title">
+            <strong id="chat-name"></strong>
+            <small id="chat-sub">контакт</small>
+          </div>
+          <button class="icon-btn ghost" id="clear-chat" aria-label="Очистить переписку" title="Очистить переписку">⌫</button>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <form class="composer" id="composer">
+          <textarea id="input" rows="1" placeholder="Сообщение…" aria-label="Текст сообщения"></textarea>
+          <button type="submit" class="send-btn" id="send" aria-label="Отправить" title="Отправить">➤</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title"></h3>
+      <label id="modal-label" class="modal-field">
+        <span></span>
+        <input id="modal-input" type="text" autocomplete="off">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="text-btn" id="modal-cancel">Отмена</button>
+        <button type="button" class="primary-btn" id="modal-ok">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
